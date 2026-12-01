@@ -41,7 +41,7 @@ int main(int argc, char **argv)
     QCoreApplication::setOrganizationDomain(u"org.kde"_s);
 
     KAboutData aboutData(u"spectacle"_s,
-                         i18n("Spectacle"),
+                         i18n("Chengyu Screenshot"),
                          QStringLiteral(SPECTACLE_VERSION),
                          i18n("KDE Screenshot Utility"),
                          KAboutLicense::GPL_V2,

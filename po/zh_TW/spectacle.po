@@ -2889,3 +2889,7 @@ msgstr "GIF（相容性高但較浪費空間）"
 #~ msgctxt "Keyboard action"
 #~ msgid "Esc:"
 #~ msgstr "Esc:"
+
+#: src/Main.cpp
+msgid "Chengyu Screenshot"
+msgstr "澄嶼螢幕擷取"

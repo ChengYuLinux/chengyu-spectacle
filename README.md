@@ -1,3 +1,7 @@
+# Chengyu Screenshot
+
+澄屿截图 · ChengYuLinux maintains this fork of [KDE spectacle](https://github.com/KDE/spectacle) from upstream tag `v6.8.3`. See the repository license files and upstream documentation below.
+
 # <img src="logo.png" width="48"/> Spectacle - The KDE Screenshot Utility
 
 Spectacle is a screenshot taking utility for the KDE desktop. Spectacle

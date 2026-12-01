@@ -2496,3 +2496,7 @@ msgstr "GIF (兼容性好但低效)"
 #~ "The shared image link (<a href=\"%1\">%1</a>) has been copied to the "
 #~ "clipboard."
 #~ msgstr "该图像的分享链接 (<a href=\"%1\">%1</a>) 已复制到剪贴板。"
+
+#: src/Main.cpp
+msgid "Chengyu Screenshot"
+msgstr "澄屿截图"
