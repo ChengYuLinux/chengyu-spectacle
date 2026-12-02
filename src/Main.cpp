@@ -36,6 +36,9 @@ int main(int argc, char **argv)
     QCoreApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
     QIcon::setFallbackThemeName(u"breeze"_s);
     QApplication app(argc, argv);
+    if (qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1) {
+        app.setStyle(QStringLiteral("ChengyuSuite"));
+    }
 
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("spectacle"));
     QCoreApplication::setOrganizationDomain(u"org.kde"_s);
