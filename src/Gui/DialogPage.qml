@@ -19,6 +19,14 @@ import org.kde.spectacle.private
  */
 EmptyPage {
     id: root
+    readonly property bool glass: contextWindow.color.a < 1 && contextWindow.chengyuSession
+    Binding {
+        target: root.Kirigami.Theme
+        property: "textColor"
+        when: root.glass
+        value: root.palette.windowText
+        restoreMode: Binding.RestoreBindingOrValue
+    }
 
     LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true

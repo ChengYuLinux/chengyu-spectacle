@@ -32,6 +32,9 @@ ViewerWindow::ViewerWindow(Mode mode, QQmlEngine *engine, QWindow *parent)
     : SpectacleWindow(engine, parent)
     , m_mode(mode)
 {
+    if (qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1) {
+        setProperty("_chengyuGlassWindow", true);
+    }
     s_viewerWindowInstance = this;
     s_isAnnotating = false;
 
@@ -131,7 +134,10 @@ void ViewerWindow::setMode(ViewerWindow::Mode mode)
 
 void ViewerWindow::updateColor()
 {
-    setColor(qGuiApp->palette().color(m_backgroundColorRole));
+    setProperty("_chengyuSolidColorRole", int(m_backgroundColorRole));
+    if (!property("_chengyuGlassActive").toBool()) {
+        setColor(qGuiApp->palette().color(m_backgroundColorRole));
+    }
 }
 
 void ViewerWindow::setBackgroundColorRole(QPalette::ColorRole role)
