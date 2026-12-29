@@ -26,10 +26,12 @@ MouseArea {
     // This needs to be a mousearea in orcer for the proper mouse events to be correctly filtered
     id: root
     readonly property color overlayInk: captureProfile.textColor ?? "#f4f7fb"
+    readonly property color configuredBase: captureProfile.baseColor ?? "transparent"
     readonly property color overlayBase: {
         const light = overlayInk.hslLightness > 0.55;
-        const base = captureProfile.baseColor;
-        if (base && (light ? base.hslLightness < 0.32 : base.hslLightness > 0.72)) return base;
+        if (configuredBase.a > 0 && (light ? configuredBase.hslLightness < 0.32 : configuredBase.hslLightness > 0.72)) {
+            return configuredBase;
+        }
         return light ? "#101d27" : "#f5f8fc";
     }
     readonly property real overlayAlpha: captureProfile.material === 3 ? 1
