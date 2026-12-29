@@ -810,7 +810,7 @@ msgstr "%1 秒"
 #: src/Gui/DialogPage.qml:53
 #, kde-format
 msgid "Configure Spectacle…"
-msgstr "配置 Spectacle…"
+msgstr "配置澄屿截图…"
 
 #: src/Gui/DialogPage.qml:61
 #, kde-format

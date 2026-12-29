@@ -149,6 +149,7 @@ qt_target_qml_sources(spectacle
     Gui/AnnotationsToolBarContents.qml
     Gui/ButtonGrid.qml
     Gui/CancelAction.qml
+    Gui/ModeButtonBackground.qml
     Gui/CaptureModeButtonsColumn.qml
     Gui/CaptureOptions.qml
     Gui/CaptureOverlay.qml

@@ -15,6 +15,7 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QQmlContext>
 #include <QScreen>
 #include <QShortcut>
 
@@ -36,6 +37,9 @@ CaptureWindow::CaptureWindow(Mode mode, QScreen *screen, QQmlEngine *engine, QWi
     new QShortcut(QKeySequence::Copy, this, this, &CaptureWindow::copyImage);
     new QShortcut(QKeySequence::Print, this, this, &CaptureWindow::showPrintDialog);
 
+    // Only style overlay controls. The captured pixels must remain unmodified.
+    m_context->setContextProperty(QStringLiteral("captureGlass"), qApp->property("_chengyuGlassActive").toBool());
+    m_context->setContextProperty(QStringLiteral("captureProfile"), qApp->property("_chengyuSuiteProfile").toMap());
     m_context->setContextObject(this); // Must be before QML is initialized
 
     setFlags({

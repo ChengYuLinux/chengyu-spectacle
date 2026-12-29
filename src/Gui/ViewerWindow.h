@@ -20,7 +20,12 @@ class ViewerWindowPrivate;
 class ViewerWindow : public SpectacleWindow
 {
     Q_OBJECT
+    Q_PROPERTY(bool chengyuSession READ chengyuSession CONSTANT)
 public:
+    bool chengyuSession() const
+    {
+        return qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1;
+    }
     enum Mode {
         Dialog,
         Viewer,

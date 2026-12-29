@@ -25,6 +25,36 @@ import org.kde.kquickimageeditor
 MouseArea {
     // This needs to be a mousearea in orcer for the proper mouse events to be correctly filtered
     id: root
+    readonly property color overlayInk: captureProfile.textColor ?? "#f4f7fb"
+    readonly property color overlayBase: {
+        const light = overlayInk.hslLightness > 0.55;
+        const base = captureProfile.baseColor;
+        if (base && (light ? base.hslLightness < 0.32 : base.hslLightness > 0.72)) return base;
+        return light ? "#101d27" : "#f5f8fc";
+    }
+    readonly property real overlayAlpha: captureProfile.material === 3 ? 1
+        : 1 - 0.21 * (1 - (captureProfile.backing ?? 48) / 100) * (1 - (captureProfile.tint ?? 0) / 100)
+    Binding {
+        target: root.Kirigami.Theme
+        property: "textColor"
+        when: captureGlass
+        value: root.overlayInk
+    }
+    Binding {
+        target: root
+        property: "palette"
+        when: captureGlass
+        value: overlayPalette
+    }
+    Palette {
+        id: overlayPalette
+        window: root.overlayBase
+        base: root.overlayBase
+        button: root.overlayBase
+        windowText: root.overlayInk
+        buttonText: root.overlayInk
+        text: root.overlayInk
+    }
     readonly property rect viewportRect: Geometry.mapFromPlatformRect(screenToFollow.geometry, screenToFollow.devicePixelRatio)
     readonly property AnnotationDocument document: annotationsLoader.item?.document ?? null
     readonly property size rawSelectionSize: {
@@ -151,7 +181,7 @@ MouseArea {
             rightPadding: cropToolHelpMetrics.height
             background: FloatingBackground {
                 radius: cropToolHelpMetrics.height
-                color: Qt.alpha(palette.window, 0.9)
+                color: captureGlass ? Qt.alpha(root.overlayBase, root.overlayAlpha) : Qt.alpha(palette.window, 0.9)
             }
             FontMetrics {
                 id: cropToolHelpMetrics
@@ -453,7 +483,7 @@ MouseArea {
                 leftPadding: QmlUtils.fontMetrics.descent + padding
                 rightPadding: leftPadding
                 background: FloatingBackground {
-                    color: Qt.alpha(palette.window, 0.9)
+                    color: captureGlass ? Qt.alpha(root.overlayBase, root.overlayAlpha) : Qt.alpha(palette.window, 0.9)
                 }
             }
         }
@@ -480,6 +510,8 @@ MouseArea {
 
         // Main ToolBar
         FloatingToolBar {
+            backgroundColorOpacity: captureGlass ? root.overlayAlpha : 0.95
+            radius: captureGlass ? Math.min(12, captureProfile.radius ?? 12) : Kirigami.Units.mediumSpacing / 2 + background.border.width
             id: mainToolBar
             readonly property rect rect: Qt.rect(x, y, width, height)
             property bool rememberPosition: false
@@ -663,6 +695,8 @@ MouseArea {
             active: visible
             z: 2
             sourceComponent: FloatingToolBar {
+                backgroundColorOpacity: captureGlass ? root.overlayAlpha : 0.95
+                radius: captureGlass ? Math.min(12, captureProfile.radius ?? 12) : Kirigami.Units.mediumSpacing / 2 + background.border.width
                 id: annotationsToolBar
                 property bool rememberPosition: false
 
@@ -853,6 +887,8 @@ MouseArea {
                         return "inactive"
                     }
                     sourceComponent: FloatingToolBar {
+                        backgroundColorOpacity: captureGlass ? root.overlayAlpha : 0.95
+                        radius: captureGlass ? Math.min(12, captureProfile.radius ?? 12) : Kirigami.Units.mediumSpacing / 2 + background.border.width
                         focusPolicy: Qt.NoFocus
                         contentItem: AnnotationOptionsToolBarContents {
                             spacing: parent.spacing
@@ -875,6 +911,8 @@ MouseArea {
             visible: !SpectacleCore.videoPlatform.isRecording && !SelectionEditor.selection.empty
             active: visible
             sourceComponent: FloatingToolBar {
+                backgroundColorOpacity: captureGlass ? root.overlayAlpha : 0.95
+                radius: captureGlass ? Math.min(12, captureProfile.radius ?? 12) : Kirigami.Units.mediumSpacing / 2 + background.border.width
                 id: toolBar
                 property bool rememberPosition: false
                 property alias dragging: dragHandler.active

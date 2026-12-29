@@ -14,7 +14,19 @@ ColumnLayout {
     Repeater {
         model: RecordingModeModel
         delegate: QQC.Button {
-            id: button
+            id: modeButton
+            readonly property bool glass: typeof contextWindow !== "undefined" && contextWindow?.chengyuSession === true
+                && contextWindow.color.a < 1
+            Binding {
+                target: modeButton
+                property: "background"
+                when: modeButton.glass
+                restoreMode: Binding.RestoreBindingOrValue
+                value: ModeButtonBackground {
+                    hostButton: modeButton
+                    profile: typeof chengyuSuiteProfile === "undefined" ? ({}) : chengyuSuiteProfile ?? ({})
+                }
+            }
             Layout.fillWidth: true
             leftPadding: Kirigami.Units.mediumSpacing + QmlUtils.fontMetrics.descent
             rightPadding: Kirigami.Units.mediumSpacing + QmlUtils.fontMetrics.descent
